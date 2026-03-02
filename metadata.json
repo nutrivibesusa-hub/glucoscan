@@ -1,0 +1,5 @@
+{
+  "name": "GlucoScan",
+  "description": "A glucose-aware nutrition scanner that provides deep metabolic insights, glycemic index data, and personalized health scores for over 400 food types.",
+  "requestFramePermissions": ["camera"]
+}

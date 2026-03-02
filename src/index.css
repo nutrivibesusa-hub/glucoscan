@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Exo 2", sans-serif;
+
+  /* Neon Palette */
+  --color-neon-pink: #ff0090;
+  --color-neon-cyan: #00ffea;
+  --color-neon-green: #39ff14;
+  --color-neon-yellow: #fff200;
+  --color-neon-orange: #ff6600;
+  --color-neon-purple: #bf00ff;
+  --color-neon-blue: #0099ff;
+  --color-neon-red: #ff1744;
+  --color-neon-lime: #ccff00;
+  --color-neon-aqua: #00e5ff;
+
+  /* Backgrounds */
+  --color-bg-deep: #04050f;
+  --color-bg-phone: #060818;
+  --color-bg-card: #0b0d1e;
+  --color-bg-card-alt: #0f1228;
+}
+
+@layer base {
+  body {
+    @apply bg-bg-deep text-white font-sans overflow-x-hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .neon-glow-pink { box-shadow: 0 0 15px rgba(255, 0, 144, 0.4); }
+  .neon-glow-cyan { box-shadow: 0 0 15px rgba(0, 255, 234, 0.4); }
+  .neon-glow-green { box-shadow: 0 0 15px rgba(57, 255, 20, 0.4); }
+  .neon-glow-purple { box-shadow: 0 0 15px rgba(191, 0, 255, 0.4); }
+  
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .gradient-plasma {
+    @apply bg-gradient-to-r from-neon-pink to-neon-purple;
+  }
+  
+  .gradient-arctic {
+    @apply bg-gradient-to-r from-neon-cyan to-neon-blue;
+  }
+
+  .gradient-electric {
+    @apply bg-gradient-to-r from-neon-green to-neon-lime;
+  }
+}
+
+@keyframes meshShift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 5%) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.mesh-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--color-bg-deep);
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.15;
+  animation: meshShift 10s ease-in-out infinite;
+}
+
+.orb-1 { top: 10%; left: 10%; width: 40vw; height: 40vw; background: var(--color-neon-purple); }
+.orb-2 { top: 20%; right: 10%; width: 35vw; height: 35vw; background: var(--color-neon-cyan); animation-delay: -2s; }
+.orb-3 { bottom: 10%; left: 20%; width: 45vw; height: 45vw; background: var(--color-neon-green); animation-delay: -4s; }
+.orb-4 { bottom: 20%; right: 20%; width: 30vw; height: 30vw; background: var(--color-neon-pink); animation-delay: -6s; }
